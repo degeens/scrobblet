@@ -8,6 +8,7 @@
 ![Go version](https://img.shields.io/github/go-mod/go-version/degeens/scrobblet?label=go)
 [![Release](https://img.shields.io/github/v/release/degeens/scrobblet?include_prereleases)](https://github.com/degeens/scrobblet/releases)
 [![License](https://img.shields.io/github/license/degeens/scrobblet)](LICENSE)
+[![Docker Image Size](https://img.shields.io/docker/image-size/degeens/scrobblet)](https://hub.docker.com/r/degeens/scrobblet)
 [![Docker Pulls](https://img.shields.io/docker/pulls/degeens/scrobblet)](https://hub.docker.com/r/degeens/scrobblet)
 
 Scrobblet is a lightweight scrobbler for self-hosters. It tracks your listening activity from a music source and scrobbles it to your preferred targets, and is easy to extend with new integrations.

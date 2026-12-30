@@ -1,22 +1,17 @@
 version: 2
 
-multi-ecosystem-groups:
-  all:
-    schedule:
-      interval: "weekly"
-
 updates:
   - package-ecosystem: "docker"
     directory: "/"
-    multi-ecosystem-group: "all"
-    patterns: ["*"]
+    schedule:
+      interval: "weekly"
 
   - package-ecosystem: "github-actions"
     directory: "/"
-    multi-ecosystem-group: "all"
-    patterns: ["*"]
+    schedule:
+      interval: "weekly"
 
   - package-ecosystem: "gomod"
     directory: "/"
-    multi-ecosystem-group: "all"
-    patterns: ["*"]
+    schedule:
+      interval: "weekly"

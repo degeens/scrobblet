@@ -4,7 +4,6 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
-	"net/url"
 )
 
 type statusRecorder struct {
@@ -21,7 +20,7 @@ func LogRequest(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		proto := r.Proto
 		method := r.Method
-		sanitizedURI := sanitizeURI(*r.URL)
+		uri := r.URL.EscapedPath() // Omit query parameters to keep authorization codes and tokens out of logs
 
 		ip := r.RemoteAddr
 		if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
@@ -32,21 +31,6 @@ func LogRequest(next http.Handler) http.Handler {
 
 		next.ServeHTTP(statusRecorder, r)
 
-		slog.Info("Received request", "proto", proto, "method", method, "uri", sanitizedURI, "status", statusRecorder.status, "ip", ip)
+		slog.Info("Received request", "proto", proto, "method", method, "uri", uri, "status", statusRecorder.status, "ip", ip)
 	})
-}
-
-func sanitizeURI(u url.URL) string {
-	q := u.Query()
-
-	// Hide sensitive OAuth query parameters if present
-	if q.Has("code") {
-		q.Set("code", "hidden")
-	}
-	if q.Has("state") {
-		q.Set("state", "hidden")
-	}
-
-	u.RawQuery = q.Encode()
-	return u.RequestURI()
 }

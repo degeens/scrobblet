@@ -17,6 +17,8 @@ Currently, Scrobblet supports scrobbling from **Spotify** and **WiiM** to **Last
 
 > **⚠️ Warning**: This project is in early stages of development. Features and APIs may change without notice.
 
+> **⚠️ Warning:** Scrobblet does not currently restrict access to its API. Anyone who can reach it can replace an existing Spotify or Last.fm connection by linking a different account. Do not expose Scrobblet's HTTP port to the public internet.
+
 ## Features
 
 - **Lightweight**: Scrobblet is and will always be lightweight, perfect for self-hosting environments
